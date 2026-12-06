@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan Your Trip - Skardu</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body id="top">
+    <header>
+        <h1 id="site-title">Explore Pakistan</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="visit.html">Visitor Info</a>
+            <a href="plan.html">Plan Your Trip</a>
+        </nav>
+    </header>
+
+    <div class="layout">
+        <main>
+            <h2>Plan Your Trip to Skardu</h2>
+            <form action="plan.html" method="get">
+                <fieldset>
+                    <legend>Traveller Details</legend>
+
+                    <label for="fullname">Full Name:</label>
+                    <input type="text" id="fullname" name="fullname" placeholder="Enter your full name" required autofocus>
+
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" required>
+
+                    <label for="mobile">Mobile Number:</label>
+                    <input type="tel" id="mobile" name="mobile" pattern="03[0-9]{9}" title="Enter 11 digits starting with 03, e.g. 03001234567" placeholder="03001234567" required>
+
+                    <label for="city">Departure City:</label>
+                    <input type="text" id="city" name="city" list="cities">
+                    <datalist id="cities">
+                        <option value="Lahore"></option>
+                        <option value="Islamabad"></option>
+                        <option value="Karachi"></option>
+                        <option value="Gilgit"></option>
+                        <option value="Rawalpindi"></option>
+                        <option value="Skardu"></option>
+                    </datalist>
+
+                    <label for="travellers">Travellers:</label>
+                    <input type="number" id="travellers" name="travellers" min="1" max="12" value="1">
+
+                    <label for="arrival">Arrival Date:</label>
+                    <input type="date" id="arrival" name="arrival" required min="2026-12-06">
+
+                    <label for="time">Arrival Time:</label>
+                    <input type="time" id="time" name="time">
+                </fieldset>
+
+                <fieldset>
+                    <legend>Trip Preferences</legend>
+
+                    <p>Trip Type:</p>
+                    <input type="radio" id="solo" name="triptype" value="Solo" checked>
+                    <label for="solo">Solo</label>
+                    <input type="radio" id="family" name="triptype" value="Family">
+                    <label for="family">Family</label>
+                    <input type="radio" id="friends" name="triptype" value="Friends">
+                    <label for="friends">Friends</label>
+
+                    <label for="transport">Transport:</label>
+                    <select id="transport" name="transport">
+                        <optgroup label="By Road">
+                            <option value="Car" selected>Private Car</option>
+                            <option value="Bus">Tour Bus</option>
+                        </optgroup>
+                        <optgroup label="By Air or Rail">
+                            <option value="Flight">Flight to Skardu</option>
+                            <option value="Train">Train + Road</option>
+                        </optgroup>
+                    </select>
+
+                    <p>Activities:</p>
+                    <input type="checkbox" id="photo" name="activities" value="Photography">
+                    <label for="photo">Photography</label>
+                    <input type="checkbox" id="hiking" name="activities" value="Hiking">
+                    <label for="hiking">Hiking</label>
+                    <input type="checkbox" id="food" name="activities" value="Food Tour">
+                    <label for="food">Food Tour</label>
+                    <input type="checkbox" id="history" name="activities" value="History Walk">
+                    <label for="history">History Walk</label>
+
+                    <label for="budget">Budget per person (PKR): 30000</label>
+                    <input type="range" id="budget" name="budget" min="5000" max="100000" step="5000" value="30000">
+
+                    <label for="requests">Special Requests:</label>
+                    <textarea id="requests" name="requests" rows="4" cols="40" maxlength="250" placeholder="Any special request..."></textarea>
+
+                    <input type="checkbox" id="agree" name="agree" required>
+                    <label for="agree">I agree to be contacted</label>
+                </fieldset>
+
+                <button type="submit">Send Plan</button>
+                <button type="reset">Clear</button>
+            </form>
+        </main>
+        <aside>
+            <h2>Note</h2>
+            <p>First submit with method="get" and note the URL. For final submission, method="post" is better because personal data (email, mobile) should not appear in the URL.</p>
+        </aside>
+    </div>
+
+    <footer>
+        <address>Contact: <a href="mailto:info@explorepakistan.pk">info@explorepakistan.pk</a></address>
+        <p>&copy; 2026 Explore Pakistan</p>
+    </footer>
+</body>
+</html>
