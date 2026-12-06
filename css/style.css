@@ -1,0 +1,103 @@
+/* Theme Colours for Skardu:
+   Glacier Blue: #0E6B8C
+   Mountain Green: #2E7D32
+   Sand / Apricot: #F2C572
+*/
+
+/* 1. Reset */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* 2. Body */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px; /* px */
+    line-height: 1.6;
+    background-color: #F7F3E8;
+    color: #222;
+}
+
+/* 3. Grouped Headings */
+h1, h2, h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    color: #0E6B8C;
+}
+h2 { font-size: 1.8rem; /* rem */ text-transform: capitalize; margin: 1rem 0; }
+h3 { font-size: 1.3rem; letter-spacing: 0.5px; }
+
+/* 4. ID Selector */
+#site-title { color: white; font-size: 2rem; }
+#hero-img { border-radius: 12px; }
+
+/* Header */
+header { background-color: #0E6B8C; padding: 1rem; text-align: center; }
+header nav { margin-top: 0.5rem; }
+
+/* 6. Descendant Selectors */
+header nav a {
+    color: white; text-decoration: none; margin: 0 10px; /* px */
+    padding: 8px 12px; background: rgb(46, 125, 50); /* rgb() */
+    border-radius: 6px;
+}
+aside dt { font-weight: bold; color: #2E7D32; }
+
+/* 7. Pseudo-classes */
+a:hover { background-color: #F2C572; color: #000; }
+input:focus, textarea:focus, select:focus { border-color: #F2C572; outline: none; }
+
+/* 10. Layout - Flex + Centred */
+.layout {
+    display: flex; gap: 20px;
+    max-width: 1100px; /* px */
+    margin: 0 auto;
+    padding: 1em; /* em */
+    width: 95%; /* % */
+}
+main { flex: 3; }
+aside { flex: 1; background: #fff; padding: 1rem; border-radius: 10px; height: fit-content; }
+
+/* 5. Card */
+.card {
+    padding: 1rem; border: 1px solid #ddd; border-radius: 10px;
+    margin: 1rem 0; box-shadow: 0 4px 8px rgba(0,0,0,0.1); /* rgba() */
+    background: white;
+}
+
+/* 13. Images */
+img { max-width: 100%; height: auto; display: block; }
+.card img { border-radius: 8px; margin: 0.5rem 0; }
+
+/* 8. Tables */
+table { width: 100%; border-collapse: collapse; margin: 1rem 0; background: white; }
+caption { font-weight: bold; padding: 0.5rem; caption-side: top; }
+th, td { border: 1px solid #ccc; padding: 10px; text-align: left; }
+th { background-color: #0E6B8C; color: white; }
+tbody tr:nth-child(even) { background-color: #EAF4F6; }
+tfoot td { font-weight: bold; background: #F2C572; }
+
+/* 9. Form */
+label { display: block; margin-top: 0.8rem; font-weight: bold; }
+input, select, textarea {
+    width: 90%; padding: 8px; border: 1px solid #aaa;
+    border-radius: 6px; margin-top: 4px;
+}
+input[type="radio"], input[type="checkbox"] { width: auto; }
+button {
+    padding: 10px 18px; margin: 1rem 0.5rem 0 0; border: none;
+    border-radius: 6px; background: #2E7D32; color: white; cursor: pointer;
+}
+button:hover { background: #0E6B8C; }
+
+footer { background: #222; color: white; text-align: center; padding: 1rem; margin-top: 1rem; }
+footer a { color: #F2C572; }
+
+/* 14. Media Query */
+@media (max-width: 700px) {
+    .layout { flex-direction: column; }
+    header nav a { display: block; margin: 5px 0; }
+}
+
+/* 15. Specificity Proof */
+p { color: black; }
+.card p { color: #333; }
+#site-title { color: white; }
+/* Winner is ID selector because ID > Class > Element */
